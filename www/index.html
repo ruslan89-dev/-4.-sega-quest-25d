@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Тайна Острова 2.5D</title>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
+  body { margin: 0; overflow: hidden; background: #0c4a6e; font-family: monospace; color: #fff; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .hud { position: fixed; top: 10px; left: 14px; right: 14px; display: flex; justify-content: space-between; pointer-events: none; z-index: 10; }
+  .pill { background: rgba(15,23,42,0.85); border: 2px solid #f59e0b; padding: 5px 12px; border-radius: 12px; font-weight: 900; font-size: 13px; }
+  .dpad { position: fixed; bottom: 18px; left: 18px; width: 132px; height: 132px; z-index: 20; }
+  .dbtn { position: absolute; width: 44px; height: 44px; background: rgba(15,23,42,0.75); border: 2px solid #94a3b8; border-radius: 10px; color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+  .acts { position: fixed; bottom: 22px; right: 20px; display: flex; gap: 12px; align-items: flex-end; z-index: 20; }
+  .abtn { width: 58px; height: 58px; border-radius: 50%; border: 3px solid #fff; font-weight: 900; font-size: 18px; color: #fff; box-shadow: 0 4px 0 #000; }
+  .modal { position: fixed; inset: 0; background: rgba(2,6,23,0.88); display: none; align-items: center; justify-content: center; z-index: 50; }
+  .card { background: #1e293b; border: 3px solid #f59e0b; border-radius: 18px; padding: 20px; width: 300px; text-align: center; }
+  .go { width: 100%; padding: 11px; border: none; border-radius: 10px; background: #f59e0b; color: #0f172a; font-weight: 900; font-size: 15px; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill">❤️ <span id="hp">3</span> | 🔑 <span id="keys">0/3</span> | 🪙 <span id="gold">0</span></div>
+    <div style="display:flex;gap:8px;pointer-events:auto">
+      <div class="pill">ОСТРОВ <span id="lvl">1</span></div>
+      <button id="mBtn" onclick="toggleMute()" style="background:#0f172a;border:2px solid #f59e0b;color:#fff;border-radius:10px;padding:4px 9px">🔊</button>
+    </div>
+  </div>
+  <canvas id="c"></canvas>
+  <div class="dpad">
+    <div class="dbtn" style="top:0;left:44px" data-dir="up">▲</div>
+    <div class="dbtn" style="bottom:0;left:44px" data-dir="down">▼</div>
+    <div class="dbtn" style="top:44px;left:0" data-dir="left">◀</div>
+    <div class="dbtn" style="top:44px;right:0" data-dir="right">▶</div>
+  </div>
+  <div class="acts">
+    <button class="abtn" style="background:#0284c7" ontouchstart="useHook()">B<br><span style="font-size:9px">КРЮК</span></button>
+    <button class="abtn" style="background:#dc2626;margin-bottom:18px" ontouchstart="kickBarrel()">A<br><span style="font-size:9px">ПИНОК</span></button>
+    <button class="abtn" style="background:#16a34a" ontouchstart="doJump()">C<br><span style="font-size:9px">ПРЫЖОК</span></button>
+  </div>
+  <div class="modal" id="modal"><div class="card"><h2 id="mT" style="margin:0 0 8px;color:#fbbf24">ОСТРОВ ПРОЙДЕН!</h2><p id="mS" style="font-size:13px;color:#cbd5e1"></p><button class="go" onclick="nextLvl()">ВПЕРЁД ▶</button></div></div>
+  <script src="sfx.js"></script><script src="game.js"></script>
+</body>
+</html>

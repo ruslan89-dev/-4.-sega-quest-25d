@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.ruslan.segaquest" version="1.0.0" xmlns="http://w3.org">
+    <name>Тайна Острова 2.5D</name>
+    <description>Приключенческая 2.5D бродилка в стиле Sega</description>
+    <content src="index.html" />
+    <icon src="icon.png" />
+    <preference name="Orientation" value="landscape" />
+    <preference name="Fullscreen" value="true" />
+    <allow-intent href="*" />
+</widget>

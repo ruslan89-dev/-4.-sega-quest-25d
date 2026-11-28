@@ -1,0 +1,22 @@
+name: Build Sega Quest APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/setup-java@v4
+        with: { distribution: 'temurin', java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - run: |
+          npm install -g cordova
+          cordova create app com.ruslan.segaquest "Тайна Острова 2.5D"
+          rm -rf app/www && cp -r www app/www && cp config.xml icon.png app/
+          cd app && cordova platform add android && cordova build android --release
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/apksigner sign --ks ../release.keystore --ks-pass pass:123456 --ks-key-alias mykey --out ../IslandQuest25D-Release.apk platforms/android/app/build/outputs/apk/release/app-release-unsigned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IslandQuest25D-Release-APK
+          path: IslandQuest25D-Release.apk
