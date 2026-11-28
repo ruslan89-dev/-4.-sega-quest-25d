@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.ruslan.segaquest" version="1.0.0" xmlns="http://w3.org">
+<widget id="com.ruslan.segaquest" version="1.0.0" xmlns="http://www.w3.org/ns/widgets">
     <name>Тайна Острова 2.5D</name>
     <description>Приключенческая 2.5D бродилка в стиле Sega</description>
     <content src="index.html" />
